@@ -505,7 +505,7 @@ To add a new serial device, you must add an object to
           cleanup();
           reject("espruinoEval Timeout");
         }, options.timeout || 1000);
-        connection.espruinoSendPacket("EVAL",expr,{noACK:options.stmFix}).then(()=>{
+        connection.espruinoSendPacket("EVAL",expr,{noACK:options.stmFix,timeout:options.timeout}).then(()=>{
           // resolved/rejected with 'packet' event or timeout
           if (options.stmFix)
             prodInterval = setInterval(function() {
